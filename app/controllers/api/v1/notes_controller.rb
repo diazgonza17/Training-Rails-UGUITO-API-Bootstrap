@@ -1,23 +1,34 @@
 module Api
     module V1
         class NotesController < ApplicationController
-        
+            before_action :authenticate_user!
+
             def index
-                render json: notes_filtered, status: :ok, each_serializer: IndexNoteSerializer, meta: pagination_meta(notes_filtered)
+                byebug
+                render json: notes_filtered, 
+                    status: :ok, 
+                    each_serializer: IndexNoteSerializer, 
+                    adapter: :json,
+                    root: :data,
+                    meta: pagination_meta(notes_filtered)
             end
 
             def show
-                render json: note, status: :ok, serializer: ShowNoteSerializer
+                render json: note, 
+                    status: :ok, 
+                    serializer: ShowNoteSerializer,
+                    adapter: :json,
+                    root: :data
             end
 
             private 
 
             def note
-                Note.find(params.require(:id))
+                current_user.notes.find(params.require(:id))
             end
             
             def notes 
-                Note.all
+                current_user.notes
             end
 
             def filtering_params
