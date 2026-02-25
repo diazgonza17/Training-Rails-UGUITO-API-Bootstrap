@@ -20,13 +20,10 @@ class Note < ApplicationRecord
   validate :validate_review_word_count, if: -> { review? && user.present? }
 
   def word_count
-    return 0 if content.blank?
-    content.split.size
+    content.to_s.split.size
   end
 
   def content_length
-    return nil if user.blank?
-
     thresholds = utility.word_count_thresholds
     count = word_count
 
