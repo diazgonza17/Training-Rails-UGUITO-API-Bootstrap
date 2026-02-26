@@ -120,4 +120,78 @@ describe Api::V1::NotesController, type: :controller do
             end
         end
     end
+
+    describe 'POST #create' do
+        let(:note_params) do
+            {
+                title: 'New Note',
+                content: 'New content',
+                type: 'review'
+            }
+        end
+
+        context 'when there is a user logged in' do
+            include_context 'with authenticated user'
+
+            context 'with valid parameters' do
+                before { post :create, params: { note: note_params } }
+
+                it 'responds with 201 status' do
+                    expect(response).to have_http_status(:created)
+                end
+
+                it 'creates a new note' do
+                    expect(user.notes.count).to eq(1)
+                end
+
+                it 'responds with the success message' do
+                    expect(response_body['message']).to eq(I18n.t('notes.create.success'))
+                end
+            end
+
+            context 'with invalid parameters' do
+                context 'when a required parameter is missing' do
+                    before { post :create, params: {} }
+
+                    let(:missing_parameter) { 'note' }
+                    it_behaves_like 'bad request when a parameter is missing'
+                end
+
+                context 'when the title is blank' do
+                    before do
+                        note_params[:title] = ''
+                        post :create, params: { note: note_params }
+                    end
+
+                    let(:message) { "La validación falló: Título no puede estar en blanco" }
+                    it_behaves_like 'unprocessable entity with message'
+
+                    it 'returns detail with errors' do
+                        expect(response_body['errors'].first['meta']['title']).to be_present
+                    end
+                end
+
+                context 'when the content is too long' do
+                    before do
+                        limit = user.utility.review_max_words
+                        note_params[:content] = 'word ' * (limit + 1)
+                        post :create, params: { note: note_params }
+                    end
+
+                    let(:message) do
+                        limit = user.utility.review_max_words
+                        utility_name = user.utility.name
+                        "La validación falló: Contenido demasiado largo (máximo #{limit} palabras para #{utility_name})"
+                    end
+                    it_behaves_like 'unprocessable entity with message'
+                end
+            end
+        end
+
+        context 'when there is no user logged in' do
+            before { post :create, params: { note: note_params } }
+
+            it_behaves_like 'unauthorized'
+        end
+    end
 end

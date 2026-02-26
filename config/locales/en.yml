@@ -31,3 +31,14 @@
 
 en:
   hello: "Hello world"
+  notes:
+    create:
+      success: "Note created successfully."
+  activerecord:
+    attributes:
+      note:
+        title: "Title"
+        content: "Content"
+        note_type: "Note Type"
+  errors:
+    too_long: "too long (maximum %{limit} words for %{utility})"

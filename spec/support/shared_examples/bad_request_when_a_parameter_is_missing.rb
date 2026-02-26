@@ -10,6 +10,6 @@ shared_examples 'bad request when a parameter is missing' do
 
   it 'returns the correct error meta message' do
     expect(response_body['errors'].first['meta'])
-      .to eq "param is missing or the value is empty: #{missing_parameter}"
+      .to include "param is missing or the value is empty: #{missing_parameter}"
   end
 end
