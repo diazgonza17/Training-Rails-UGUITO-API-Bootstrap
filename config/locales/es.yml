@@ -31,5 +31,14 @@
 
 es:
   hello: "Hola Mundo!"
+  notes:
+    create:
+      success: "Nota creada con exito."
+  activerecord:
+    attributes:
+      note:
+        title: "Título"
+        content: "Contenido"
+        note_type: "Tipo de Nota"
   errors:
-    too_long: "too long (maximum %{limit} words for %{utility})"
+    too_long: "demasiado largo (máximo %{limit} palabras para %{utility})"

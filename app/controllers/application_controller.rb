@@ -37,6 +37,13 @@ class ApplicationController < ActionController::Base
     }, status: :bad_request
   end
 
+  def render_error(identifier, message: nil, meta: nil, status: :bad_request, utility: nil)
+    errors = ErrorResponseBuilder.new(status, utility)
+                                 .add_error(identifier, message: message, meta: meta)
+    render json: errors, status: errors.status
+  end
+
+
   def render_resource(resource)
     resource.errors.empty? ? resource_created(resource) : validation_error(resource)
   end

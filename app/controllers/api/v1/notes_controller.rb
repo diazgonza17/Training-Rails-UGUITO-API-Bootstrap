@@ -19,8 +19,19 @@ module Api
                     adapter: :json,
                     root: :data
             end
+            
+            def create
+                current_user.notes.create!(note_params)
+                render json: { message: I18n.t('notes.create.success') }, status: :created
+            end
 
             private 
+
+            def note_params
+                permitted = params.require(:note).permit(:title, :content, :type)
+                permitted[:note_type] = permitted.delete(:type) if permitted[:type].present?
+                permitted
+            end
 
             def note
                 current_user.notes.find(params.require(:id))
