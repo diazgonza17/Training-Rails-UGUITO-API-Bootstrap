@@ -5,6 +5,10 @@ module UtilityService
         { books: map_books(response_body['libros']) }
       end
 
+      def retrieve_notes(_response_code, response_body)
+        { notes: map_notes(response_body['notas']) }
+      end
+
       private
 
       def map_books(books)
@@ -17,6 +21,28 @@ module UtilityService
             image_url: book['imagen_url'],
             publisher: book['editorial'],
             year: book['año']
+          }
+        end
+      end
+
+      def map_notes(notes)
+        notes.map do |note|
+          {
+            id: note['id'],
+            content: note['contenido'],
+            created_at: note['fecha_creacion'],
+            note_type: note['tipo'],
+            title: note['titulo'],
+            book: {
+              title: note['libro']['titulo'],
+              author: note['libro']['autor'],
+              genre: note['libro']['genero']
+            },
+            user: {
+              first_name: note['autor']['datos_personales']['nombre'],
+              last_name: note['autor']['datos_personales']['apellido'],
+              email: note['autor']['datos_de_contacto']['email']
+            }
           }
         end
       end
