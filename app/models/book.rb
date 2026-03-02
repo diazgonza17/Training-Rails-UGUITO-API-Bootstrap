@@ -3,7 +3,6 @@
 # Table name: books
 #
 #  id         :bigint(8)        not null, primary key
-#  utility_id :bigint(8)
 #  user_id    :bigint(8)
 #  genre      :string           not null
 #  author     :string           not null
@@ -15,9 +14,9 @@
 #  updated_at :datetime         not null
 #
 class Book < ApplicationRecord
-  validates :utility_id, :user_id, :genre, :author, :image, :title, :publisher, :year,
+  validates :user_id, :genre, :author, :image, :title, :publisher, :year,
             presence: true
 
-  belongs_to :utility
   belongs_to :user
+  delegate :utility, to: :user
 end

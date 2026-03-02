@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_02_20_184107) do
+ActiveRecord::Schema.define(version: 2026_03_02_132044) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -55,7 +55,6 @@ ActiveRecord::Schema.define(version: 2026_02_20_184107) do
   end
 
   create_table "books", force: :cascade do |t|
-    t.bigint "utility_id"
     t.bigint "user_id"
     t.string "genre", null: false
     t.string "author", null: false
@@ -66,7 +65,6 @@ ActiveRecord::Schema.define(version: 2026_02_20_184107) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_books_on_user_id"
-    t.index ["utility_id"], name: "index_books_on_utility_id"
   end
 
   create_table "jwt_denylist", force: :cascade do |t|
@@ -118,7 +116,6 @@ ActiveRecord::Schema.define(version: 2026_02_20_184107) do
   end
 
   add_foreign_key "books", "users"
-  add_foreign_key "books", "utilities"
   add_foreign_key "notes", "users"
   add_foreign_key "users", "utilities"
 end

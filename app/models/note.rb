@@ -8,7 +8,7 @@
 #  user_id    :bigint(8)        not null
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
-#  note_type  :integer          default(0), not null
+#  note_type  :integer          default("review"), not null
 #
 class Note < ApplicationRecord
   belongs_to :user
