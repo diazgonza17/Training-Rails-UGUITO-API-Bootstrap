@@ -6,7 +6,8 @@ ActiveAdmin.register SouthUtility do
 
   permit_params = %i[
     name code base_url external_api_key external_api_secret
-    external_api_authentication_url books_data_url notes_data_url
+    external_api_authentication_url books_data_url notes_data_url short_max_words
+    medium_max_words review_max_words
   ]
 
   member_action :copy, method: :get do
@@ -43,11 +44,15 @@ ActiveAdmin.register SouthUtility do
       f.semantic_errors(*f.object.errors.keys)
       f.input :name
       f.input :code
+      f.input :base_url, as: :url
       f.input :external_api_key
       f.input :external_api_secret
       f.input :external_api_authentication_url, as: :url
       f.input :books_data_url, as: :url
       f.input :notes_data_url, as: :url
+      f.input :short_max_words, label: 'Short Max Words', hint: 'Maximum number of words for short notes'
+      f.input :medium_max_words, label: 'Medium Max Words', hint: 'Maximum number of words for medium notes'
+      f.input :review_max_words, label: 'Review Max Words', hint: 'Maximum number of words for review notes'
       f.actions
     end
   end

@@ -25,5 +25,14 @@ panel 'Utility' do
     row :notes_data_url do
       utility.notes_data_url
     end
+    row :short_max_words do
+      utility.short_max_words
+    end
+    row :medium_max_words do
+      utility.medium_max_words
+    end
+    row :review_max_words do
+      utility.review_max_words
+    end
   end
 end

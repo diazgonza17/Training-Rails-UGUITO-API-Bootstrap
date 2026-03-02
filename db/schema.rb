@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2026_03_02_132044) do
+ActiveRecord::Schema.define(version: 2026_03_02_154218) do
 
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
@@ -113,6 +113,9 @@ ActiveRecord::Schema.define(version: 2026_03_02_132044) do
     t.jsonb "jsonb", default: {}
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "short_max_words", default: 50, null: false
+    t.integer "medium_max_words", default: 100, null: false
+    t.integer "review_max_words", default: 50, null: false
   end
 
   add_foreign_key "books", "users"

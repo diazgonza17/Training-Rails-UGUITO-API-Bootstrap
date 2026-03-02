@@ -14,9 +14,11 @@
 #  updated_at :datetime         not null
 #
 class Book < ApplicationRecord
-  validates :user_id, :genre, :author, :image, :title, :publisher, :year,
+  belongs_to :user
+  
+  delegate :utility, to: :user
+  
+  validates :user, :genre, :author, :image, :title, :publisher, :year,
             presence: true
 
-  belongs_to :user
-  delegate :utility, to: :user
 end
