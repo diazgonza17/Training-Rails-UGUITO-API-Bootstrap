@@ -15,6 +15,9 @@
 #  jsonb                                :jsonb
 #  created_at                           :datetime         not null
 #  updated_at                           :datetime         not null
+#  short_max_words                      :integer          default(50), not null
+#  medium_max_words                     :integer          default(100), not null
+#  review_max_words                     :integer          default(50), not null
 #
 class Utility < ApplicationRecord
   include EntityWithCode
@@ -74,11 +77,7 @@ class Utility < ApplicationRecord
   end
 
   def word_count_thresholds
-    { short: 50, medium: 100 }
-  end
-
-  def review_max_words
-    50
+    { short: short_max_words, medium: medium_max_words }
   end
 
   private

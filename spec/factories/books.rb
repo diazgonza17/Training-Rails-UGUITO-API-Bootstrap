@@ -1,6 +1,5 @@
 FactoryBot.define do
   factory :book do
-    utility
     user
     genre { Faker::Book.genre }
     author { Faker::Book.author }

@@ -5,7 +5,7 @@ RSpec.describe Book, type: :model do
     create(:book)
   end
 
-  %i[utility_id user_id genre title publisher year].each do |value|
+  %i[user genre title publisher year].each do |value|
     it { is_expected.to validate_presence_of(value) }
   end
 
